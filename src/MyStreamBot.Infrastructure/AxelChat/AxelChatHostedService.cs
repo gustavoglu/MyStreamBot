@@ -202,6 +202,19 @@ public sealed class AxelChatHostedService(
                 continue;
             }
 
+            try
+            {
+                var profileUpdated = await economy.RefreshUserProfileAsync(
+                    message.Platform, message.UserId, message.Username, message.AvatarUrl, cancellationToken);
+                if (profileUpdated)
+                    logger.LogInformation("[PROFILE] Perfil atualizado: {Username} | Platform={Platform}", message.Username, message.Platform);
+            }
+            catch (Exception ex)
+            {
+                // Profile refresh must not block chat rewards or other message processing.
+                logger.LogWarning(ex, "Falha ao atualizar o perfil de {Username} ({Platform}).", message.Username, message.Platform);
+            }
+
             if (_excludedUsernames.Contains(message.Username.Trim()))
             {
                 logger.LogInformation(

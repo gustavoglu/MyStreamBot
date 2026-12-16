@@ -12,6 +12,13 @@ public interface IUserRepository
         string? avatarUrl,
         CancellationToken ct = default);
 
+    Task<bool> RefreshProfileAsync(
+        Platform platform,
+        string platformUserId,
+        string username,
+        string? avatarUrl,
+        CancellationToken ct = default);
+
     Task<RewardResult> TryRewardAsync(
         StreamerUser user,
         string? normalizedMessage,

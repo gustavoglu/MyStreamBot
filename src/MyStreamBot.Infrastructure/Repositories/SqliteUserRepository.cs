@@ -36,6 +36,32 @@ public sealed class SqliteUserRepository(MyStreamBotDbContext db) : IUserReposit
         return user;
     }
 
+    public async Task<bool> RefreshProfileAsync(Platform platform, string platformUserId, string username, string? avatarUrl, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(platformUserId)) return false;
+        var user = await db.Users.SingleOrDefaultAsync(x => x.Platform == platform && x.PlatformUserId == platformUserId, ct);
+        if (user is null) return false;
+
+        var changed = false;
+        if (!string.IsNullOrWhiteSpace(username) && !string.Equals(user.Username, username, StringComparison.Ordinal))
+        {
+            user.Username = username;
+            changed = true;
+        }
+        // Preserve the stored avatar when the platform omits the URL.
+        if (!string.IsNullOrWhiteSpace(avatarUrl) && !string.Equals(user.AvatarUrl, avatarUrl, StringComparison.Ordinal))
+        {
+            user.AvatarUrl = avatarUrl;
+            changed = true;
+        }
+        if (changed)
+        {
+            user.LastSeenAtUtc = DateTime.UtcNow;
+            await db.SaveChangesAsync(ct);
+        }
+        return changed;
+    }
+
     public async Task<RewardResult> TryRewardAsync(StreamerUser user, string? normalizedMessage, string sourceEventKey, long amount, PointTransactionType type, string? description, bool enforceRepeatedMessageCheck, CancellationToken ct = default)
     {
         if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));

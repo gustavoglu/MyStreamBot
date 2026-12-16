@@ -5,6 +5,9 @@ namespace MyStreamBot.Application.Services;
 
 public sealed class EconomyService(IUserRepository users)
 {
+    public Task<bool> RefreshUserProfileAsync(Platform platform, string platformUserId, string username, string? avatarUrl, CancellationToken ct = default)
+        => users.RefreshProfileAsync(platform, platformUserId, username, avatarUrl, ct);
+
     public async Task<RewardResult> TryRewardAsync(
         Platform platform,
         string platformUserId,
