@@ -25,7 +25,7 @@ public sealed class TtsCommandHostedService(
 {
     private const string TestCommand = "!testevoz";
     private const string VoiceCommand = "!voz";
-    private const long VoiceCost = 50;
+    private const long VoiceCost = 10;
     private const string TestUsername = "AxelChat";
     private readonly ElevenLabsOptions _options = options.Value;
     private readonly Channel<VoiceRequest> _queue = Channel.CreateUnbounded<VoiceRequest>(new UnboundedChannelOptions { SingleReader = true, SingleWriter = false, AllowSynchronousContinuations = false });
