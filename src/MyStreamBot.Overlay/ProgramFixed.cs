@@ -16,6 +16,7 @@ var cacheLifetime = TimeSpan.FromSeconds(1);
 
 TtsAdminEndpoints.MapTtsAdmin(app);
 TtsOverlayEndpoints.MapTtsOverlay(app);
+MemeOverlayEndpoints.MapMemeOverlay(app);
 
 app.MapGet("/", () => Results.Content(RecentHtml(), "text/html; charset=utf-8"));
 app.MapGet("/recent", () => Results.Content(RecentHtml(), "text/html; charset=utf-8"));
