@@ -15,5 +15,6 @@ public enum PointTransactionType
     Admin,
     Bonus,
     Penalty,
-    Gift
+    Gift,
+    Meme
 }

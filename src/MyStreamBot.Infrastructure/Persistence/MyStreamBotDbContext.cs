@@ -11,6 +11,8 @@ public sealed class MyStreamBotDbContext(DbContextOptions<MyStreamBotDbContext> 
     public DbSet<TtsOverlayClient> TtsOverlayClients => Set<TtsOverlayClient>();
     public DbSet<TtsAdminSettings> TtsAdminSettings => Set<TtsAdminSettings>();
     public DbSet<TtsBlockedViewer> TtsBlockedViewers => Set<TtsBlockedViewer>();
+    public DbSet<Meme> Memes => Set<Meme>();
+    public DbSet<MemeOverlayEvent> MemeOverlayEvents => Set<MemeOverlayEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -48,6 +50,20 @@ public sealed class MyStreamBotDbContext(DbContextOptions<MyStreamBotDbContext> 
             e.Property(x => x.ClientName).HasMaxLength(200).IsRequired();
         });
         modelBuilder.Entity<TtsAdminSettings>(e => e.HasKey(x => x.Id));
+        modelBuilder.Entity<Meme>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.AudioFileName).IsUnique();
+            e.Property(x => x.AudioFileName).HasMaxLength(500).IsRequired();
+            e.Property(x => x.ImageFileName).HasMaxLength(500).IsRequired(false);
+        });
+        modelBuilder.Entity<MemeOverlayEvent>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => new { x.IsPlayed, x.Id });
+            e.Property(x => x.AudioFileName).HasMaxLength(500).IsRequired();
+            e.Property(x => x.ImageFileName).HasMaxLength(500).IsRequired(false);
+        });
         modelBuilder.Entity<TtsBlockedViewer>(e =>
         {
             e.HasKey(x => x.Id);

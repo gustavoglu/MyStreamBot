@@ -8,4 +8,7 @@
     <Compile Remove="Program.cs" />
     <ProjectReference Include="..\MyStreamBot.Infrastructure\MyStreamBot.Infrastructure.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\memes\**\*" Link="memes\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

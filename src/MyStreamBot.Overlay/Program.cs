@@ -20,6 +20,7 @@ app.MapGet("/recents", () => Results.Content(RecentsCarouselHtml(), "text/html; 
 app.MapGet("/top", () => Results.Content(TopHtml(), "text/html; charset=utf-8"));
 app.MapGet("/popup", () => Results.Content(PopupHtml(), "text/html; charset=utf-8"));
 app.MapTtsOverlay();
+app.MapMemeOverlay();
 app.MapTtsAdmin();
 
 app.MapGet("/api/top", async (IDbContextFactory<MyStreamBotDbContext> factory, CancellationToken ct) =>

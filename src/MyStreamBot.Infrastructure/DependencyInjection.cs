@@ -6,6 +6,7 @@ using MyStreamBot.Application.Integrations.AxelChat;
 using MyStreamBot.Application.Services;
 using MyStreamBot.Infrastructure.AxelChat;
 using MyStreamBot.Infrastructure.Economy;
+using MyStreamBot.Infrastructure.Memes;
 using MyStreamBot.Infrastructure.Persistence;
 using MyStreamBot.Infrastructure.Repositories;
 using MyStreamBot.Infrastructure.Tts;
@@ -46,6 +47,8 @@ public static class DependencyInjection
         services.AddSingleton<IAxelChatClient, AxelChatWebSocketClient>();
         services.AddHostedService<AxelChatHostedService>();
         services.AddHostedService<TtsCommandHostedService>();
+        services.AddHostedService<MemeCatalogHostedService>();
+        services.AddHostedService<MemeCommandHostedService>();
 
         return services;
     }
