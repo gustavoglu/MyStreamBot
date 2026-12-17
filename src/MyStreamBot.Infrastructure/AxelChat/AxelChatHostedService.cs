@@ -217,6 +217,10 @@ public sealed class AxelChatHostedService(
                 logger.LogWarning(ex, "Falha ao atualizar o perfil de {Username} ({Platform}).", message.Username, message.Platform);
             }
 
+            // Store avatars even for users excluded from the points economy.
+            // If this is a new user, the post-reward refresh below will persist it.
+            await avatarService.RefreshAsync(message.Platform, message.UserId, message.AvatarUrl, cancellationToken);
+
             if (_excludedUsernames.Contains(message.Username.Trim()))
             {
                 logger.LogInformation(
