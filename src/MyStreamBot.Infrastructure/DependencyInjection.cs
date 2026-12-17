@@ -5,6 +5,7 @@ using MyStreamBot.Application.Abstractions;
 using MyStreamBot.Application.Integrations.AxelChat;
 using MyStreamBot.Application.Services;
 using MyStreamBot.Infrastructure.AxelChat;
+using MyStreamBot.Infrastructure.Avatars;
 using MyStreamBot.Infrastructure.Economy;
 using MyStreamBot.Infrastructure.Memes;
 using MyStreamBot.Infrastructure.Persistence;
@@ -44,6 +45,7 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(5);
         });
 
+        services.AddHttpClient<UserAvatarService>(client => client.Timeout = TimeSpan.FromSeconds(10));
         services.AddSingleton<IAxelChatClient, AxelChatWebSocketClient>();
         services.AddHostedService<AxelChatHostedService>();
         services.AddHostedService<TtsCommandHostedService>();

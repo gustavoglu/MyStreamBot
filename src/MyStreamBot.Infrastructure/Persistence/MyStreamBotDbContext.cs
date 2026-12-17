@@ -6,6 +6,7 @@ namespace MyStreamBot.Infrastructure.Persistence;
 public sealed class MyStreamBotDbContext(DbContextOptions<MyStreamBotDbContext> options) : DbContext(options)
 {
     public DbSet<StreamerUser> Users => Set<StreamerUser>();
+    public DbSet<UserAvatar> UserAvatars => Set<UserAvatar>();
     public DbSet<PointTransaction> PointTransactions => Set<PointTransaction>();
     public DbSet<TtsOverlayEvent> TtsOverlayEvents => Set<TtsOverlayEvent>();
     public DbSet<TtsOverlayClient> TtsOverlayClients => Set<TtsOverlayClient>();
@@ -25,6 +26,13 @@ public sealed class MyStreamBotDbContext(DbContextOptions<MyStreamBotDbContext> 
             e.Property(x => x.PlatformUserId).HasMaxLength(200).IsRequired();
             e.Property(x => x.AvatarUrl).HasMaxLength(1000).IsRequired(false);
             e.Property(x => x.LastChatMessageNormalized).HasMaxLength(4000).IsRequired(false);
+        });
+        modelBuilder.Entity<UserAvatar>(e =>
+        {
+            e.HasKey(x => x.UserId);
+            e.Property(x => x.ImageData).IsRequired();
+            e.Property(x => x.ContentType).HasMaxLength(100).IsRequired();
+            e.HasOne<StreamerUser>().WithOne().HasForeignKey<UserAvatar>(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         });
         modelBuilder.Entity<PointTransaction>(e =>
         {

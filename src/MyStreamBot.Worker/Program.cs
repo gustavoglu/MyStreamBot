@@ -97,6 +97,18 @@ static async Task EnsureDatabaseSchemaAsync(
     await using (var command = connection.CreateCommand())
     {
         command.CommandText =
+            "CREATE TABLE IF NOT EXISTS UserAvatars (" +
+            "UserId INTEGER NOT NULL PRIMARY KEY, " +
+            "ImageData BLOB NOT NULL, " +
+            "ContentType TEXT NOT NULL, " +
+            "UpdatedAtUtc TEXT NOT NULL, " +
+            "FOREIGN KEY(UserId) REFERENCES Users(Id) ON DELETE CASCADE);";
+        await command.ExecuteNonQueryAsync();
+    }
+
+    await using (var command = connection.CreateCommand())
+    {
+        command.CommandText =
             "CREATE UNIQUE INDEX IF NOT EXISTS IX_PointTransactions_SourceMessageKey " +
             "ON PointTransactions(SourceMessageKey) " +
             "WHERE SourceMessageKey IS NOT NULL;";

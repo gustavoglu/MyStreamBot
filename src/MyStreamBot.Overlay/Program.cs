@@ -21,6 +21,12 @@ app.MapGet("/top", () => Results.Content(TopHtml(), "text/html; charset=utf-8"))
 app.MapGet("/popup", () => Results.Content(PopupHtml(), "text/html; charset=utf-8"));
 app.MapTtsOverlay();
 app.MapMemeOverlay();
+app.MapGet("/api/users/{userId:long}/avatar", async (long userId, IDbContextFactory<MyStreamBotDbContext> factory, CancellationToken ct) =>
+{
+    await using var db = await factory.CreateDbContextAsync(ct);
+    var avatar = await db.UserAvatars.AsNoTracking().SingleOrDefaultAsync(x => x.UserId == userId, ct);
+    return avatar is null ? Results.NotFound() : Results.File(avatar.ImageData, avatar.ContentType);
+});
 app.MapTtsAdmin();
 
 app.MapGet("/api/top", async (IDbContextFactory<MyStreamBotDbContext> factory, CancellationToken ct) =>
@@ -35,7 +41,7 @@ app.MapGet("/api/top", async (IDbContextFactory<MyStreamBotDbContext> factory, C
             cached = topCache;
             if (cached is not null && cached.IsValid(cacheLifetime)) return Results.Ok(cached.Value);
             await using var db = await factory.CreateDbContextAsync(ct);
-            var users = await db.Users.AsNoTracking().Where(x => x.Points > 0).OrderByDescending(x => x.Points).ThenBy(x => x.Username).Take(5).Select(x => new TopUserDto(x.Id, x.Username, x.AvatarUrl, x.Points)).ToListAsync(ct);
+            var users = await db.Users.AsNoTracking().Where(x => x.Points > 0).OrderByDescending(x => x.Points).ThenBy(x => x.Username).Take(5).Select(x => new TopUserDto(x.Id, x.Username, $"/api/users/{x.Id}/avatar", x.Points)).ToListAsync(ct);
             topCache = new CachedValue<IReadOnlyList<TopUserDto>>(users);
             return Results.Ok(users);
         }
@@ -56,7 +62,7 @@ app.MapGet("/api/recent", async (IDbContextFactory<MyStreamBotDbContext> factory
             cached = recentCache;
             if (cached is not null && cached.IsValid(cacheLifetime)) return Results.Ok(cached.Value);
             await using var db = await factory.CreateDbContextAsync(ct);
-            var updates = await db.PointTransactions.AsNoTracking().Where(x => x.Amount != 0).OrderByDescending(x => x.CreatedAtUtc).Take(5).Select(x => new RecentItemDto(x.Id, x.Amount, x.Type.ToString(), x.Description, x.CreatedAtUtc, x.User == null ? null : new RecentUserDto(x.User.Username, x.User.AvatarUrl, x.User.Points))).ToListAsync(ct);
+            var updates = await db.PointTransactions.AsNoTracking().Where(x => x.Amount != 0).OrderByDescending(x => x.CreatedAtUtc).Take(5).Select(x => new RecentItemDto(x.Id, x.Amount, x.Type.ToString(), x.Description, x.CreatedAtUtc, x.User == null ? null : new RecentUserDto(x.User.Id, x.User.Username, $"/api/users/{x.User.Id}/avatar", x.User.Points))).ToListAsync(ct);
             recentCache = new CachedValue<IReadOnlyList<RecentItemDto>>(updates);
             return Results.Ok(updates);
         }
@@ -101,4 +107,4 @@ const fallbackAvatar='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<sv
 sealed record CachedValue<T>(T Value){public DateTime CreatedAtUtc{get;}=DateTime.UtcNow;public bool IsValid(TimeSpan lifetime)=>DateTime.UtcNow-CreatedAtUtc<lifetime;}
 sealed record TopUserDto(long Id,string Username,string? AvatarUrl,long Points);
 sealed record RecentItemDto(long Id,long Amount,string Type,string? Description,DateTime CreatedAtUtc,RecentUserDto? User);
-sealed record RecentUserDto(string Username,string? AvatarUrl,long Points);
+sealed record RecentUserDto(long Id,string Username,string? AvatarUrl,long Points);

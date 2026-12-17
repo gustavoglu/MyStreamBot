@@ -165,6 +165,8 @@ public sealed class AxelChatHostedService(
 
         var economy = scope.ServiceProvider
             .GetRequiredService<EconomyService>();
+        var avatarService = scope.ServiceProvider
+            .GetRequiredService<UserAvatarService>();
 
         foreach (var message in @event.Messages)
         {
@@ -338,6 +340,8 @@ public sealed class AxelChatHostedService(
 
                 continue;
             }
+
+            await avatarService.RefreshAsync(message.Platform, message.UserId, message.AvatarUrl, cancellationToken);
 
             if (result.AlreadyProcessed)
             {
