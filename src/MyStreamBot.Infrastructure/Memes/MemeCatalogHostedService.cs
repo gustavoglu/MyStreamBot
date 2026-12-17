@@ -13,16 +13,16 @@ public sealed class MemeCatalogHostedService(
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         var directory = Path.Combine(AppContext.BaseDirectory, "memes");
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlRawAsync(
+            "CREATE TABLE IF NOT EXISTS Memes (Id INTEGER NOT NULL CONSTRAINT PK_Memes PRIMARY KEY AUTOINCREMENT, AudioFileName TEXT NOT NULL, ImageFileName TEXT NULL, UpdatedAtUtc TEXT NOT NULL); CREATE UNIQUE INDEX IF NOT EXISTS IX_Memes_AudioFileName ON Memes (AudioFileName); CREATE TABLE IF NOT EXISTS MemeOverlayEvents (Id INTEGER NOT NULL CONSTRAINT PK_MemeOverlayEvents PRIMARY KEY AUTOINCREMENT, MemeId INTEGER NOT NULL, AudioFileName TEXT NOT NULL, ImageFileName TEXT NULL, CreatedAtUtc TEXT NOT NULL, IsPlayed INTEGER NOT NULL DEFAULT 0); CREATE INDEX IF NOT EXISTS IX_MemeOverlayEvents_IsPlayed_Id ON MemeOverlayEvents (IsPlayed, Id);",
+            cancellationToken);
+
         if (!Directory.Exists(directory))
         {
             logger.LogWarning("[MEME] Pasta não encontrada: {Directory}", directory);
             return;
         }
-
-        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
-        await db.Database.ExecuteSqlRawAsync(
-            "CREATE TABLE IF NOT EXISTS Memes (Id INTEGER NOT NULL CONSTRAINT PK_Memes PRIMARY KEY AUTOINCREMENT, AudioFileName TEXT NOT NULL, ImageFileName TEXT NULL, UpdatedAtUtc TEXT NOT NULL); CREATE UNIQUE INDEX IF NOT EXISTS IX_Memes_AudioFileName ON Memes (AudioFileName); CREATE TABLE IF NOT EXISTS MemeOverlayEvents (Id INTEGER NOT NULL CONSTRAINT PK_MemeOverlayEvents PRIMARY KEY AUTOINCREMENT, MemeId INTEGER NOT NULL, AudioFileName TEXT NOT NULL, ImageFileName TEXT NULL, CreatedAtUtc TEXT NOT NULL, IsPlayed INTEGER NOT NULL DEFAULT 0); CREATE INDEX IF NOT EXISTS IX_MemeOverlayEvents_IsPlayed_Id ON MemeOverlayEvents (IsPlayed, Id);",
-            cancellationToken);
 
         var audioFiles = Directory.EnumerateFiles(directory, "*.mp3", SearchOption.TopDirectoryOnly)
             .OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase)

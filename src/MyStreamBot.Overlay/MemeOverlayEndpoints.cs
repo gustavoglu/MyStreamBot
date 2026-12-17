@@ -9,16 +9,22 @@ public static class MemeOverlayEndpoints
     {
         app.MapGet("/meme", () => Results.Content(Html(), "text/html; charset=utf-8"));
 
+        app.MapGet("/api/memes", async (IDbContextFactory<MyStreamBotDbContext> factory, CancellationToken ct) =>
+        {
+            await using var db = await factory.CreateDbContextAsync(ct);
+            var memes = await db.Memes.AsNoTracking().OrderBy(x => x.Id)
+                .Select(x => new { x.Id, x.AudioFileName, x.ImageFileName })
+                .ToListAsync(ct);
+            return Results.Ok(memes);
+        });
+
         app.MapGet("/api/memes/next", async (IDbContextFactory<MyStreamBotDbContext> factory, CancellationToken ct) =>
         {
             await using var db = await factory.CreateDbContextAsync(ct);
-            var item = await db.MemeOverlayEvents.AsNoTracking()
-                .Where(x => !x.IsPlayed)
-                .OrderBy(x => x.Id)
-                .FirstOrDefaultAsync(ct);
-            return item is null
-                ? Results.NoContent()
-                : Results.Ok(new { item.Id, item.MemeId, item.AudioFileName, item.ImageFileName });
+            var item = await db.MemeOverlayEvents.AsNoTracking().Where(x => !x.IsPlayed)
+                .OrderBy(x => x.Id).FirstOrDefaultAsync(ct);
+            if (item is null) return Results.NoContent();
+            return Results.Ok(new { item.Id, item.MemeId, item.AudioFileName, item.ImageFileName });
         });
 
         app.MapPost("/api/memes/{id:long}/played", async (long id, IDbContextFactory<MyStreamBotDbContext> factory, CancellationToken ct) =>
@@ -53,7 +59,6 @@ public static class MemeOverlayEndpoints
         if (!string.Equals(safeName, fileName, StringComparison.Ordinal) ||
             !string.Equals(Path.GetExtension(safeName), expectedExtension, StringComparison.OrdinalIgnoreCase))
             return Results.BadRequest();
-
         var path = Path.Combine(AppContext.BaseDirectory, "memes", safeName);
         return File.Exists(path) ? Results.File(path, contentType, enableRangeProcessing: true) : Results.NotFound();
     }
@@ -69,12 +74,10 @@ public static class MemeOverlayEndpoints
 </style></head><body><img id="image" alt=""><audio id="audio" preload="auto"></audio>
 <script>
 const image=document.getElementById('image'),audio=document.getElementById('audio');
-let active=false,lastEventId=0;
-const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let active=false;
 async function acknowledge(id){try{await fetch('/api/memes/'+id+'/played',{method:'POST'})}catch(e){console.warn('[MEME-OVERLAY] ACK_ERROR',e)}}
 async function play(item){
- active=true;lastEventId=item.id;
- image.className='';image.removeAttribute('src');
+ active=true;image.className='';image.style.display='';image.removeAttribute('src');
  if(item.imageFileName){image.src='/api/memes/image/'+encodeURIComponent(item.imageFileName)+'?v='+item.id;image.onload=()=>image.className='show';image.onerror=()=>{image.style.display='none'}}
  audio.src='/api/memes/audio/'+encodeURIComponent(item.audioFileName)+'?v='+item.id;audio.load();
  try{
@@ -85,7 +88,7 @@ async function play(item){
  finally{await acknowledge(item.id);image.className='';image.removeAttribute('src');audio.pause();audio.removeAttribute('src');audio.load();active=false}
 }
 async function poll(){
- if(!active){try{const response=await fetch('/api/memes/next?ts='+Date.now(),{cache:'no-store'});if(response.ok){const item=await response.json();if(item&&item.id>lastEventId)await play(item)}}catch(error){console.warn('[MEME-OVERLAY] POLL_ERROR',error)}}
+ if(!active){try{const response=await fetch('/api/memes/next?ts='+Date.now(),{cache:'no-store'});if(response.ok){const item=await response.json();if(item)await play(item)}}catch(error){console.warn('[MEME-OVERLAY] POLL_ERROR',error)}}
  setTimeout(poll,700);
 }
 poll();
