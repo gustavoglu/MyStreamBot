@@ -6,6 +6,7 @@ using MyStreamBot.Application.Abstractions;
 using MyStreamBot.Application.Integrations.AxelChat;
 using MyStreamBot.Application.Services;
 using MyStreamBot.Core.Enums;
+using MyStreamBot.Infrastructure.Avatars;
 using MyStreamBot.Infrastructure.Economy;
 using System.Security.Cryptography;
 using System.Text;
