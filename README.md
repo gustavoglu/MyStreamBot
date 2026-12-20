@@ -114,6 +114,29 @@ Use o comando `!meme ID` no chat para reproduzir um meme. Cada reprodução cust
 | <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/%C3%A9%20essa%20pe%C3%A7a%20que%20voce%20queria_img.jpg" width="120" alt="é essa peça que voce queria"> | é essa peça que voce queria | **44** | `!meme 44` |
 | <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/%C3%A9%20impresionante%20o%20grau%20de%20maldade%20que%20voc%C3%AAs%20tem_img.jpg" width="120" alt="é impresionante o grau de maldade que vocês tem"> | é impresionante o grau de maldade que vocês tem | **45** | `!meme 45` |
 
+### Novos memes adicionados (IDs 46–63)
+
+| Imagem | Meme | ID | Comando |
+|---|---|---:|---|
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/aham%20sei_img.jpg" width="120" alt="aham sei"> | aham sei | **46** | `!meme 46` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/as%20vezes%20nao_img.jpg" width="120" alt="as vezes nao"> | as vezes nao | **47** | `!meme 47` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/bichao%20mesmo_img.jpg" width="120" alt="bichao mesmo"> | bichao mesmo | **48** | `!meme 48` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/bicho%20vindo_img.jpg" width="120" alt="bicho vindo"> | bicho vindo | **49** | `!meme 49` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/complicou_img.jpg" width="120" alt="complicou"> | complicou | **50** | `!meme 50` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/e%20mesmo%20e_img.jpg" width="120" alt="e mesmo e"> | e mesmo e | **51** | `!meme 51` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/e%20realmente_img.jpg" width="120" alt="e realmente"> | e realmente | **52** | `!meme 52` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/e%20ta%20bom_img.jpg" width="120" alt="e ta bom"> | e ta bom | **53** | `!meme 53` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/e%20verdade_img.jpg" width="120" alt="e verdade"> | e verdade | **54** | `!meme 54` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/empolgante_img.jpg" width="120" alt="empolgante"> | empolgante | **55** | `!meme 55` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/ih%20rapaz_img.jpg" width="120" alt="ih rapaz"> | ih rapaz | **56** | `!meme 56` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/mentira_img.jpg" width="120" alt="mentira"> | mentira | **57** | `!meme 57` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/nao%20consegue%20ne_img.jpg" width="120" alt="nao consegue ne"> | nao consegue ne | **58** | `!meme 58` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/nao%20sei_img.jpg" width="120" alt="nao sei"> | nao sei | **59** | `!meme 59` |
+| — | nossa | **60** | `!meme 60` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/sofaplayers_img.png" width="120" alt="sofaplayers"> | sofaplayers | **61** | `!meme 61` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/ta%20fudido_img.jpg" width="120" alt="ta fudido"> | ta fudido | **62** | `!meme 62` |
+| <img src="https://raw.githubusercontent.com/gustavoglu/MyStreamBot/develop/memes/Wuchang_img.png" width="120" alt="Wuchang"> | Wuchang | **63** | `!meme 63` |
+
 ### Redes sociais
 
 - YouTube: https://www.youtube.com/@SofaPlayersGameplay
